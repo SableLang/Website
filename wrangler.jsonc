@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sable-website",
+  "compatibility_date": "2026-11-01",
+  // No `main`, and so no Worker code: every route is prerendered, and the deployment is the static assets alone.
+  "assets": {
+    "directory": "./dist/website/browser",
+    // `404.html` is the prerendered not-found page, copied into place by `pnpm build`. Served with a real 404, it
+    // reads without JavaScript, and the router renders the same component over it on boot.
+    "not_found_handling": "404-page",
+    // `/docs` serves docs/index.html as it is, and `/docs/` redirects to it: one address per page, the one the
+    // canonical links, the sitemap and the router's links all use.
+    "html_handling": "drop-trailing-slash"
+  },
+  // The site's address (SITE_URL in src/app/site.ts). A deploy attaches it to the Worker; rikarin.io must be a zone
+  // in the same Cloudflare account.
+  "routes": [{ "pattern": "sable.rikarin.io", "custom_domain": true }],
+  "observability": {
+    "enabled": true
+  }
+}

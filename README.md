@@ -15,6 +15,27 @@ pnpm start
 `pnpm build` prerenders every route into `dist/website/browser`, ready for any static host, and writes `404.html` and
 `sitemap.xml` (`tools/postbuild.mjs`). `pnpm format` uses the same Prettier settings as the Cathode website.
 
+## Deploy (Cloudflare Workers)
+
+The site is `https://sable.rikarin.io`. `wrangler.jsonc` deploys the prerendered pages as a Worker with static assets
+only (no Worker code), and attaches that address to it as a custom domain (`rikarin.io` must be a zone in the same
+Cloudflare account). Unknown paths get `404.html` with a real 404 status.
+
+To connect the repository from the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, pick the
+repository, then set
+
+| Setting        | Value                 |
+| -------------- | --------------------- |
+| Root directory | `/`                   |
+| Build command  | `pnpm build`          |
+| Deploy command | `npx wrangler deploy` |
+
+The project name in the dashboard must match `name` in `wrangler.jsonc` (`sable-website`). Every push to the
+production branch then builds and deploys; other branches get preview URLs.
+
+From a terminal instead: `pnpm exec wrangler login` once, then `pnpm deploy`. `pnpm preview` serves the build locally
+the way Cloudflare does.
+
 ## The book
 
 The book is laid out the way _The Swift Programming Language_ is:
@@ -47,8 +68,8 @@ that runs at prerender and in the browser alike; its colours are the `tk-*` clas
 ## Site
 
 - `src/app/content.ts`: everything the landing page lists and its code samples. Keep them in step with the language.
-- `src/app/site.ts`: the site's address and outbound links. `SITE_URL` is a placeholder until the domain is chosen;
-  `public/robots.txt` repeats it, so change both together.
+- `src/app/site.ts`: the site's address and outbound links. `public/robots.txt` and the custom domain in
+  `wrangler.jsonc` repeat `SITE_URL`, so change all three together.
 - `src/styles.css`: the stage's colours, xUI's tokens retuned for it, the glass surfaces, and the prose and code styles.
 - `public/icon.png` and `public/logo.svg` are the VS Code extension's icons (`editors/vscode/images` in the language
   repository).
