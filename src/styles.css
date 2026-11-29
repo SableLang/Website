@@ -1,0 +1,766 @@
+@import 'tailwindcss';
+
+/* xUI's design tokens; the site's own values for them are set further down, after its stage colours. */
+@import '@xui/core/styles/theme.css';
+@import '@angular/cdk/overlay-prebuilt.css';
+
+/* The display and code faces, self-hosted so the first paint does not wait on a third party. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@source './app';
+/* Tailwind only emits the utilities it can see: without this, the classes xUI's components set on themselves are
+   missing and they render unstyled. */
+@source '../node_modules/@xui';
+
+/*
+ * The site is one black stage, the same world as xuijs.org and the Cathode site: true black ground, glass cards lit by
+ * one colour. Here the colour is the violet of Sable's icon. Every border and fill is white at an alpha between 5% and
+ * 25%.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-stage: #000000;
+  /* The solid fill: dark enough to carry white text at 4.5:1. */
+  --color-accent: oklch(52% 0.18 285);
+  /* The lit accent: the icon's violet, for glyphs, glows, links and active marks. */
+  --color-signal: oklch(78% 0.13 285);
+  --color-focus: oklch(76% 0.14 285);
+}
+
+/*
+ * xUI's tokens for this stage. Its components style themselves with these (bg-surface, text-foreground-muted…), so
+ * setting them here is what makes the code blocks, callouts, table of contents and search sit in the glass world.
+ * Declared on `.dark` too, so they win over xUI's own dark block.
+ */
+:root,
+.dark {
+  --background: #000000;
+  --surface: color-mix(in oklab, #ffffff 4%, transparent);
+  --surface-raised: color-mix(in oklab, #ffffff 6%, transparent);
+  --surface-overlay: oklch(17% 0.012 285);
+  --surface-sunken: rgb(0 0 0 / 0.5);
+  --surface-inset: color-mix(in oklab, #ffffff 3%, transparent);
+  --muted: color-mix(in oklab, #ffffff 8%, transparent);
+  --muted-foreground: oklch(70.5% 0.015 286);
+
+  --foreground: oklch(98.5% 0 0);
+  --foreground-muted: oklch(70.5% 0.015 286);
+  /* zinc-500 sits at 4.3:1 on true black; this clears 4.5:1 for the small print. */
+  --foreground-subtle: oklch(66% 0.01 286);
+
+  --border: color-mix(in oklab, #ffffff 10%, transparent);
+  --border-muted: color-mix(in oklab, #ffffff 6%, transparent);
+  --border-strong: color-mix(in oklab, #ffffff 18%, transparent);
+
+  --primary: oklch(58% 0.19 285);
+  --secondary: oklch(70% 0.12 230);
+  --info: oklch(66% 0.12 230);
+  --link: oklch(78% 0.13 285);
+  --link-hover: oklch(86% 0.1 285);
+  --focus: oklch(76% 0.14 285);
+  --selection: color-mix(in oklab, oklch(52% 0.18 285) 55%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-stage);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply text-foreground font-sans antialiased;
+  background: var(--color-stage);
+  font-feature-settings: 'cv11', 'ss01';
+  min-height: 100svh;
+  scrollbar-color: color-mix(in oklab, #ffffff 20%, transparent) transparent;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-accent) 55%, transparent);
+  color: #ffffff;
+}
+
+/* Sections are jumped to from the sticky header; this keeps their headline clear of it. */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.skip-link {
+  @apply sr-only;
+}
+
+.skip-link:focus {
+  @apply text-foreground not-sr-only absolute start-4 top-4 z-50 rounded-md bg-zinc-900 px-4 py-2 ring-2 ring-(--color-focus);
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ display type */
+/* Inter at semibold with tight tracking, balanced so a two-line headline never orphans a word. */
+.display {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* The lavender → white → ice fill on display headlines. The box shrinks to the text so the coloured ends land on the
+   first and last words; `padding-bottom` keeps descenders inside the clipped box. */
+.gradient,
+.gradient-warm {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient {
+  background-image: linear-gradient(90deg, #cabfff 0%, #ffffff 45%, #ffffff 55%, #bfeaff 100%);
+}
+
+/* The warm alternate, used once to break the run of cool headlines. */
+.gradient-warm {
+  background-image: linear-gradient(90deg, #ffabab 0%, #ffffff 40%, #ffffff 52%, #bbadff 100%);
+}
+
+.gradient.text-start,
+.gradient-warm.text-start {
+  margin-inline: 0;
+}
+
+/* ------------------------------------------------------------------ surfaces */
+/* Translucent card on black. The inset highlight is the top edge catching light, which is what separates a glass card
+   from a grey rectangle. */
+.card {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1px solid color-mix(in oklab, #ffffff 10%, transparent);
+  background: color-mix(in oklab, #ffffff 5%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, #ffffff 6%, transparent);
+}
+
+.card-interactive {
+  transition:
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-interactive:hover {
+  border-color: color-mix(in oklab, #ffffff 18%, transparent);
+  background: color-mix(in oklab, #ffffff 7%, transparent);
+  transform: translateY(-2px);
+}
+
+/* The status pill above the headline. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, #ffffff 12%, transparent);
+  background: color-mix(in oklab, #ffffff 6%, transparent);
+  padding: 0.3rem 0.5rem 0.3rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-foreground);
+  text-decoration: none;
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pill:hover {
+  border-color: color-mix(in oklab, #ffffff 25%, transparent);
+}
+
+/* ------------------------------------------------------------------ actions */
+/* The primary action: the "comet" button. A lavender→violet tint, a 1px gradient hairline drawn by masking a padding box
+   out of a border-box fill, and a comet of light that orbits the hairline. */
+@property --comet-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3.5rem;
+  padding-inline: 1.625rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(90deg, rgb(170 153 255 / 0.24), rgb(120 110 255 / 0.24));
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 16px 40px -16px rgb(130 100 255 / 0.55);
+  transition:
+    background 200ms cubic-bezier(0.445, 0.05, 0.55, 0.95),
+    box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta::before,
+.cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.cta::before {
+  background: linear-gradient(90deg, rgb(170 153 255 / 0.85), rgb(120 110 255 / 0.85));
+  z-index: 1;
+}
+
+.cta::after {
+  background: conic-gradient(from var(--comet-angle), transparent 60%, #fff, rgb(255 255 255 / 0.07) 80%, transparent);
+  /* Always faintly in orbit, so a touch screen sees it too; full strength on hover. */
+  opacity: 0.55;
+  z-index: 2;
+  transition: opacity 200ms cubic-bezier(0.445, 0.05, 0.55, 0.95);
+}
+
+.cta:hover {
+  background: linear-gradient(90deg, rgb(170 153 255 / 0.34), rgb(120 110 255 / 0.34));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 20px 48px -16px rgb(130 100 255 / 0.7);
+}
+
+.cta:hover::after,
+.cta:focus-visible::after {
+  opacity: 1;
+}
+
+@keyframes comet {
+  to {
+    --comet-angle: 1.5turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta::after {
+    animation: comet 2.5s linear infinite;
+  }
+}
+
+.cta:active {
+  transform: translateY(1px);
+}
+
+/* The unlit partner of the comet: same height and radius, no fill. */
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3.5rem;
+  padding-inline: 1.25rem;
+  border-radius: 0.75rem;
+  color: var(--color-foreground-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms;
+}
+
+.ghost:hover {
+  color: var(--color-foreground);
+}
+
+/* The filled action in the header, with a lit top edge and a hairline outline. */
+.buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2.25rem;
+  padding-inline: 1.125rem;
+  border-radius: 0.375rem;
+  background:
+    linear-gradient(oklch(from var(--color-accent) calc(l + 0.12) c h), transparent 100%), var(--color-accent);
+  outline: 1px solid rgb(255 255 255 / 0.15);
+  outline-offset: -1px;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 150ms;
+}
+
+.buy:hover {
+  opacity: 0.92;
+}
+
+.buy:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ light */
+/* A violet wash behind the hero and the closer: the one colour allowed to own a region of the page. */
+.glow {
+  background:
+    radial-gradient(60% 70% at 50% -5%, color-mix(in oklab, var(--color-accent) 60%, transparent), transparent 72%),
+    radial-gradient(35% 45% at 68% 12%, rgb(170 153 255 / 0.26), transparent 70%),
+    radial-gradient(30% 40% at 32% 18%, rgb(120 110 255 / 0.2), transparent 70%);
+}
+
+/* A dot grid, radially masked, behind the routing grid section. */
+.dots {
+  background-image: radial-gradient(color-mix(in oklab, #ffffff 9%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(70% 70% at 50% 50%, #000, transparent);
+}
+
+/* ------------------------------------------------------------------ motion */
+/* One entrance for the hero. Elements are visible by default; the animation only runs where motion is welcome,
+   staggered by `--i`. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+}
+
+/* ------------------------------------------------------------------ docs */
+/* Rendered Markdown. */
+.doc-prose {
+  display: block;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--color-foreground) 88%, transparent);
+  overflow-wrap: break-word;
+}
+
+.doc-prose > :first-child {
+  margin-top: 0;
+}
+
+.doc-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.doc-prose :where(p, ul, ol, pre, figure, .table-wrap, blockquote, .callout) {
+  margin-block: 1.1em;
+}
+
+.doc-prose :where(h2, h3, h4) {
+  position: relative;
+  color: var(--color-foreground);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.doc-prose h2 {
+  margin-top: 2.4em;
+  margin-bottom: 0.7em;
+  font-size: 1.6rem;
+}
+
+.doc-prose h3 {
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  font-size: 1.25rem;
+}
+
+.doc-prose h4 {
+  margin-top: 1.6em;
+  margin-bottom: 0.4em;
+  font-size: 1.0625rem;
+}
+
+/* The `#` after a heading that links to it, shown on hover (always faintly on a touch screen). */
+.anchor {
+  margin-inline-start: 0.4em;
+  color: var(--color-foreground-subtle);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+:where(h1, h2, h3, h4):hover > .anchor,
+.anchor:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .anchor {
+    opacity: 0.5;
+  }
+}
+
+.doc-prose a:not(.anchor) {
+  color: var(--color-signal);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-signal) 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.doc-prose a:not(.anchor):hover {
+  text-decoration-color: currentColor;
+}
+
+.doc-prose strong {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
+
+.doc-prose :where(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+
+.doc-prose ul {
+  list-style: disc;
+}
+
+.doc-prose ol {
+  list-style: decimal;
+}
+
+.doc-prose li {
+  margin-block: 0.35em;
+  padding-inline-start: 0.2em;
+}
+
+.doc-prose li::marker {
+  color: var(--color-foreground-subtle);
+}
+
+.doc-prose :where(li > ul, li > ol) {
+  margin-block: 0.35em;
+}
+
+.doc-prose hr {
+  margin-block: 2.5em;
+  border-color: color-mix(in oklab, #ffffff 10%, transparent);
+}
+
+.doc-prose :not(pre) > code {
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, #ffffff 8%, transparent);
+  padding: 0.1em 0.35em;
+  font-size: 0.875em;
+}
+
+.doc-prose pre {
+  overflow-x: auto;
+  border-radius: 0.875rem;
+  border: 1px solid color-mix(in oklab, #ffffff 8%, transparent);
+  background: rgb(0 0 0 / 0.5);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.doc-prose blockquote {
+  border-inline-start: 2px solid color-mix(in oklab, #ffffff 18%, transparent);
+  padding-inline-start: 1.1em;
+  color: var(--color-foreground-muted);
+}
+
+.doc-prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.875rem;
+  border: 1px solid color-mix(in oklab, #ffffff 10%, transparent);
+}
+
+.doc-prose figcaption {
+  margin-top: 0.6em;
+  font-size: 0.875rem;
+  color: var(--color-foreground-subtle);
+  text-align: center;
+}
+
+/* `> **Tip:**`, `> **Note:**` and `> **Warning:**` quotes: a tinted card with a coloured edge. */
+.callout {
+  display: block;
+  border-radius: 0.875rem;
+  border: 1px solid color-mix(in oklab, var(--callout) 30%, transparent);
+  border-inline-start: 3px solid var(--callout);
+  background: color-mix(in oklab, var(--callout) 8%, transparent);
+  padding: 0.85rem 1.1rem;
+  font-size: 0.975rem;
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--color-foreground) 88%, transparent);
+  --callout: var(--color-signal);
+}
+
+.callout > :first-child {
+  margin-top: 0;
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}
+
+.callout > p:first-child > strong:first-child {
+  color: var(--callout);
+}
+
+.callout-note {
+  --callout: oklch(78% 0.09 285);
+}
+
+.callout-warning {
+  --callout: oklch(80% 0.14 75);
+}
+
+/* Tables scroll inside their own box, so a wide one never widens the page. */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 0.875rem;
+  border: 1px solid color-mix(in oklab, #ffffff 9%, transparent);
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.table-wrap :where(th, td) {
+  padding: 0.55rem 0.9rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in oklab, #ffffff 6%, transparent);
+}
+
+.table-wrap tr:last-child > :where(th, td) {
+  border-bottom: 0;
+}
+
+.table-wrap thead th {
+  background: color-mix(in oklab, #ffffff 4%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-foreground-muted);
+  white-space: nowrap;
+}
+
+.table-wrap tbody th {
+  font-weight: 500;
+  color: var(--color-foreground);
+}
+
+/* The book's pages: long reading on the black stage. Every heading is an anchor that lands clear of the sticky header. */
+.doc-page [id] {
+  scroll-margin-top: 7.5rem;
+}
+
+@media (min-width: 80rem) {
+  .doc-page [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* A page is a run of blocks (prose, code, callouts); each keeps the rhythm of the prose around it. */
+.doc-blocks > * + * {
+  margin-top: 1.1em;
+}
+
+.doc-blocks > .doc-prose + .doc-prose {
+  margin-top: 0;
+}
+
+.doc-blocks > xui-code-block {
+  display: block;
+}
+
+.doc-blocks > :where(xui-code-block, xui-callout) {
+  margin-block: 1.4rem;
+}
+
+.doc-blocks .callout-body > :first-child {
+  margin-top: 0;
+}
+
+.doc-blocks .callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* The contents, in the sidebar and the phone's drawer. */
+.toc-title {
+  margin-top: 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.toc-heading {
+  margin-top: 1.25rem;
+  margin-bottom: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-foreground-subtle);
+}
+
+.toc-link,
+.toc-sub {
+  display: block;
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  margin-inline: -0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--color-foreground-muted);
+  text-decoration: none;
+  transition:
+    color 150ms,
+    background-color 150ms;
+}
+
+.toc-link:hover,
+.toc-sub:hover {
+  color: var(--color-foreground);
+  background: color-mix(in oklab, #ffffff 5%, transparent);
+}
+
+.toc-link.toc-active {
+  color: var(--color-foreground);
+  background: color-mix(in oklab, #ffffff 8%, transparent);
+  box-shadow: inset 2px 0 0 var(--color-signal);
+}
+
+.toc-sub {
+  margin-inline: 0;
+  padding-inline: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* ------------------------------------------------------------------ code */
+/* The code panes are glass like the cards: a darker well with the hairline border. */
+xui-code-block pre[data-part='surface'] {
+  border-radius: 0.875rem;
+  border: 1px solid color-mix(in oklab, #ffffff 8%, transparent);
+  background: rgb(0 0 0 / 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  font-variant-ligatures: none;
+}
+
+/* Sable's own palette, chosen for true black: one violet for the language's words, warm strings, cool types. */
+.tk-plain {
+  color: oklch(92% 0.01 286);
+}
+.tk-comment {
+  color: oklch(62% 0.02 286);
+  font-style: italic;
+}
+.tk-keyword {
+  color: oklch(76% 0.15 300);
+}
+.tk-string {
+  color: oklch(82% 0.11 75);
+}
+.tk-escape {
+  color: oklch(80% 0.13 40);
+}
+.tk-number,
+.tk-constant {
+  color: oklch(80% 0.12 30);
+}
+.tk-type {
+  color: oklch(82% 0.1 210);
+}
+.tk-function {
+  color: oklch(84% 0.1 160);
+}
+.tk-attribute {
+  color: oklch(78% 0.14 340);
+}
+.tk-operator,
+.tk-punctuation {
+  color: oklch(72% 0.03 286);
+}
+.tk-directive {
+  color: oklch(76% 0.13 340);
+}
+.tk-output {
+  color: oklch(80% 0.02 286);
+}
+.tk-error {
+  color: oklch(74% 0.16 25);
+  font-weight: 600;
+}
+.tk-help {
+  color: oklch(80% 0.12 160);
+  font-weight: 600;
+}
+
+/* A code fence inside a list or a quote: highlighted, without the block's chrome. */
+.doc-prose pre.nested-code {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, #ffffff 8%, transparent);
+  background: rgb(0 0 0 / 0.5);
+  padding: 0.8rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------------ overlays */
+/* The search panel: opaque, so the page under the backdrop does not show through its glass, and as wide as a line of
+   results needs rather than as wide as its first result. */
+.cdk-overlay-pane:has(> .shadow-overlay) {
+  width: min(38rem, calc(100vw - 2rem));
+}
+
+.cdk-overlay-pane > .shadow-overlay {
+  background: oklch(15% 0.012 285 / 0.96);
+  backdrop-filter: blur(16px);
+  border-color: color-mix(in oklab, #ffffff 12%, transparent);
+}

@@ -1,0 +1,8 @@
+# Add files here to ignore them from prettier formatting
+/dist
+/.angular
+
+pnpm-lock.yaml
+
+/src/app/docs/content.generated.ts
+/src/app/docs/search.generated.ts
