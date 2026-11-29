@@ -30,7 +30,7 @@ const PROJECT_LINKS = [
             Sable
           </a>
           <p class="text-foreground-muted mt-3 text-sm leading-relaxed">
-            A systems language with C#-shaped syntax, Swift-style value semantics and reference counting, and
+            A systems language with value semantics, automatic reference counting, move-checked resources and
             compile-time checks on how memory is used, compiled ahead of time to native code through LLVM.
           </p>
           <p class="text-foreground-subtle mt-4 text-sm leading-relaxed">

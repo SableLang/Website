@@ -1,7 +1,7 @@
 {
   "name": "Sable",
   "short_name": "Sable",
-  "description": "A systems language with C#-shaped syntax, Swift-style value semantics and compile-time memory checks, compiled to native code.",
+  "description": "A systems language with value semantics, automatic reference counting and compile-time memory checks, compiled to native code.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#000000",

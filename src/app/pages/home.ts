@@ -67,11 +67,11 @@ const sable = (code: string) => ({ code, tokens: highlight(code, 'sable') });
           </a>
 
           <h1 class="display gradient rise mt-7 text-[2.75rem] sm:text-6xl md:text-7xl" style="--i: 1">
-            Native code that reads like Swift.
+            Expressive code. Native speed.
           </h1>
 
           <p class="rise text-foreground-muted mx-auto mt-6 max-w-3xl text-lg sm:text-xl" style="--i: 2">
-            Sable is a systems language with C#-shaped syntax, Swift-style value semantics and reference counting,
+            Sable is a systems language with a clean, readable syntax, value semantics and automatic reference counting,
             move-checked resources, and compile-time checks on how memory is used. It compiles ahead of time to native
             code through LLVM, with no garbage collector.
           </p>
@@ -360,9 +360,9 @@ export class Home {
 
   constructor() {
     inject(Seo).set({
-      title: 'Sable — native code that reads like Swift',
+      title: 'Sable — expressive code, native speed',
       description:
-        'Sable is a systems language with C#-shaped syntax, Swift-style value semantics, move checking and compile-time memory checks, compiled to native code through LLVM.',
+        'Sable is a systems language with value semantics, automatic reference counting, move checking and compile-time memory checks, compiled ahead of time to native code through LLVM.',
       path: '',
       structuredData: {
         '@context': 'https://schema.org',
@@ -370,7 +370,7 @@ export class Home {
         name: SITE_NAME,
         url: `${SITE_URL}/`,
         description:
-          'A systems language with C#-shaped syntax, Swift-style value semantics and reference counting, compiled ahead of time to native code through LLVM.'
+          'A systems language with value semantics, automatic reference counting and compile-time memory checks, compiled ahead of time to native code through LLVM.'
       }
     });
   }
