@@ -3,7 +3,8 @@
 The website for the Sable programming language: a landing page and _The Sable Programming Language_, the book at
 `/docs`. Angular 22, Tailwind CSS 4 and [xUI](https://xuijs.org), prerendered to static HTML at build time (no server).
 It follows the Cathode website's design — a black stage, gradient display headlines, translucent glass cards — lit by
-one accent colour, the violet of Sable's icon.
+the same one accent colour, Cathode's electric blue. Code is coloured as on the Vixen site: xUI's token colours on its
+default dark theme.
 
 ## Develop
 

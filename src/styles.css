@@ -15,7 +15,7 @@
 
 /*
  * The site is one black stage, the same world as xuijs.org and the Cathode site: true black ground, glass cards lit by
- * one colour. Here the colour is the violet of Sable's icon. Every border and fill is white at an alpha between 5% and
+ * one colour. It is the same electric blue as the Cathode site's. Every border and fill is white at an alpha between 5% and
  * 25%.
  */
 @theme {
@@ -24,10 +24,10 @@
 
   --color-stage: #000000;
   /* The solid fill: dark enough to carry white text at 4.5:1. */
-  --color-accent: oklch(52% 0.18 285);
-  /* The lit accent: the icon's violet, for glyphs, glows, links and active marks. */
-  --color-signal: oklch(78% 0.13 285);
-  --color-focus: oklch(76% 0.14 285);
+  --color-accent: oklch(56% 0.14 240);
+  /* The lit accent: for glyphs, glows, links and active marks only. */
+  --color-signal: oklch(80% 0.14 220);
+  --color-focus: oklch(78% 0.14 220);
 }
 
 /*
@@ -40,7 +40,7 @@
   --background: #000000;
   --surface: color-mix(in oklab, #ffffff 4%, transparent);
   --surface-raised: color-mix(in oklab, #ffffff 6%, transparent);
-  --surface-overlay: oklch(17% 0.012 285);
+  --surface-overlay: oklch(17% 0.01 240);
   --surface-sunken: rgb(0 0 0 / 0.5);
   --surface-inset: color-mix(in oklab, #ffffff 3%, transparent);
   --muted: color-mix(in oklab, #ffffff 8%, transparent);
@@ -55,13 +55,13 @@
   --border-muted: color-mix(in oklab, #ffffff 6%, transparent);
   --border-strong: color-mix(in oklab, #ffffff 18%, transparent);
 
-  --primary: oklch(58% 0.19 285);
+  --primary: oklch(56% 0.14 240);
   --secondary: oklch(70% 0.12 230);
   --info: oklch(66% 0.12 230);
-  --link: oklch(78% 0.13 285);
-  --link-hover: oklch(86% 0.1 285);
-  --focus: oklch(76% 0.14 285);
-  --selection: color-mix(in oklab, oklch(52% 0.18 285) 55%, transparent);
+  --link: oklch(80% 0.14 220);
+  --link-hover: oklch(88% 0.1 220);
+  --focus: oklch(78% 0.14 220);
+  --selection: color-mix(in oklab, oklch(56% 0.14 240) 55%, transparent);
 }
 
 html {
@@ -191,7 +191,7 @@ section[id] {
 }
 
 /* ------------------------------------------------------------------ actions */
-/* The primary action: the "comet" button. A lavender→violet tint, a 1px gradient hairline drawn by masking a padding box
+/* The primary action: the "comet" button. A lavender→cyan tint, a 1px gradient hairline drawn by masking a padding box
    out of a border-box fill, and a comet of light that orbits the hairline. */
 @property --comet-angle {
   syntax: '<angle>';
@@ -209,7 +209,7 @@ section[id] {
   height: 3.5rem;
   padding-inline: 1.625rem;
   border-radius: 0.75rem;
-  background: linear-gradient(90deg, rgb(170 153 255 / 0.24), rgb(120 110 255 / 0.24));
+  background: linear-gradient(90deg, rgb(170 153 255 / 0.24), rgb(26 179 255 / 0.24));
   color: #ffffff;
   font-size: 1.125rem;
   font-weight: 600;
@@ -217,7 +217,7 @@ section[id] {
   overflow: hidden;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.14),
-    0 16px 40px -16px rgb(130 100 255 / 0.55);
+    0 16px 40px -16px rgb(60 170 255 / 0.55);
   transition:
     background 200ms cubic-bezier(0.445, 0.05, 0.55, 0.95),
     box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -238,7 +238,7 @@ section[id] {
 }
 
 .cta::before {
-  background: linear-gradient(90deg, rgb(170 153 255 / 0.85), rgb(120 110 255 / 0.85));
+  background: linear-gradient(90deg, rgb(170 153 255 / 0.85), rgb(26 179 255 / 0.85));
   z-index: 1;
 }
 
@@ -251,10 +251,10 @@ section[id] {
 }
 
 .cta:hover {
-  background: linear-gradient(90deg, rgb(170 153 255 / 0.34), rgb(120 110 255 / 0.34));
+  background: linear-gradient(90deg, rgb(170 153 255 / 0.34), rgb(26 179 255 / 0.34));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.18),
-    0 20px 48px -16px rgb(130 100 255 / 0.7);
+    0 20px 48px -16px rgb(60 170 255 / 0.7);
 }
 
 .cta:hover::after,
@@ -328,12 +328,12 @@ section[id] {
 }
 
 /* ------------------------------------------------------------------ light */
-/* A violet wash behind the hero and the closer: the one colour allowed to own a region of the page. */
+/* A cyan wash behind the hero and the closer: the one colour allowed to own a region of the page. */
 .glow {
   background:
     radial-gradient(60% 70% at 50% -5%, color-mix(in oklab, var(--color-accent) 60%, transparent), transparent 72%),
     radial-gradient(35% 45% at 68% 12%, rgb(170 153 255 / 0.26), transparent 70%),
-    radial-gradient(30% 40% at 32% 18%, rgb(120 110 255 / 0.2), transparent 70%);
+    radial-gradient(30% 40% at 32% 18%, rgb(26 179 255 / 0.2), transparent 70%);
 }
 
 /* A dot grid, radially masked, behind the routing grid section. */
@@ -704,65 +704,53 @@ xui-code-block:has([data-part='header']) pre[data-part='surface'] {
   border-start-end-radius: 0;
 }
 
-/* Sable's own palette, chosen for true black: one violet for the language's words, warm strings, cool types. */
+/*
+ * The code palette is the Vixen site's: xUI's own token colours on xUI's default dark theme (codeBlockTokenClasses),
+ * written out as values because this site retunes xUI's intent tokens for its stage. Each `-emphasis` colour is its
+ * intent lifted 0.22 in lightness and held between 0.72 and 0.9, as theme.css works it out.
+ */
 .tk-plain {
-  color: oklch(92% 0.01 286);
+  color: oklch(96.7% 0.001 286.375); /* foreground: zinc-100 */
 }
 .tk-comment {
-  color: oklch(62% 0.02 286);
+  color: oklch(55.2% 0.016 285.938); /* foreground-subtle: zinc-500 */
   font-style: italic;
 }
 .tk-keyword {
-  color: oklch(76% 0.15 300);
+  color: oklch(77.88% 0.154 252.84); /* primary-emphasis */
 }
 .tk-string {
-  color: oklch(82% 0.11 75);
-}
-.tk-escape {
-  color: oklch(80% 0.13 40);
+  color: oklch(74.7% 0.154 150.069); /* success-emphasis: green-700, lifted */
 }
 .tk-number,
-.tk-constant {
-  color: oklch(80% 0.12 30);
+.tk-constant,
+.tk-escape {
+  color: oklch(80.5% 0.233 277.117); /* secondary-emphasis: indigo-500, lifted */
 }
 .tk-type {
-  color: oklch(82% 0.1 210);
+  color: oklch(90% 0.169 237.323); /* info-emphasis: sky-500, lifted */
 }
-.tk-function {
-  color: oklch(84% 0.1 160);
-}
-.tk-attribute {
-  color: oklch(78% 0.14 340);
+.tk-function,
+.tk-attribute,
+.tk-directive {
+  color: oklch(90% 0.188 70.08); /* warning-emphasis: amber-500, lifted */
 }
 .tk-operator,
 .tk-punctuation {
-  color: oklch(72% 0.03 286);
+  color: oklch(70.5% 0.015 286.067); /* foreground-muted: zinc-400 */
 }
-.tk-directive {
-  color: oklch(76% 0.13 340);
-}
+/* Program output and diagnostics, which xUI has no kinds for: output as plain text, an error's head in error-emphasis
+   and a help line's in success-emphasis. */
 .tk-output {
-  color: oklch(80% 0.02 286);
+  color: oklch(96.7% 0.001 286.375);
 }
 .tk-error {
-  color: oklch(74% 0.16 25);
+  color: oklch(85.7% 0.237 25.331);
   font-weight: 600;
 }
 .tk-help {
-  color: oklch(80% 0.12 160);
+  color: oklch(74.7% 0.154 150.069);
   font-weight: 600;
-}
-
-/* A code fence inside a list or a quote: highlighted, without the block's chrome. */
-.doc-prose pre.nested-code {
-  overflow-x: auto;
-  border-radius: 0.75rem;
-  border: 1px solid color-mix(in oklab, #ffffff 8%, transparent);
-  background: rgb(0 0 0 / 0.5);
-  padding: 0.8rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.6;
 }
 
 /* ------------------------------------------------------------------ overlays */
@@ -773,7 +761,7 @@ xui-code-block:has([data-part='header']) pre[data-part='surface'] {
 }
 
 .cdk-overlay-pane > .shadow-overlay {
-  background: oklch(15% 0.012 285 / 0.96);
+  background: oklch(15% 0.01 240 / 0.96);
   backdrop-filter: blur(16px);
   border-color: color-mix(in oklab, #ffffff 12%, transparent);
 }
