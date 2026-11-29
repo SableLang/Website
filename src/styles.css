@@ -691,6 +691,19 @@ xui-code-block pre[data-part='surface'] {
   font-variant-ligatures: none;
 }
 
+/* With a file name or language header, the header and the code are one pane: the header takes the top corners and
+   the code the bottom ones, so the seam between them is straight. */
+xui-code-block [data-part='header'] {
+  border-color: color-mix(in oklab, #ffffff 8%, transparent);
+  border-start-start-radius: 0.875rem;
+  border-start-end-radius: 0.875rem;
+}
+
+xui-code-block:has([data-part='header']) pre[data-part='surface'] {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
 /* Sable's own palette, chosen for true black: one violet for the language's words, warm strings, cool types. */
 .tk-plain {
   color: oklch(92% 0.01 286);
